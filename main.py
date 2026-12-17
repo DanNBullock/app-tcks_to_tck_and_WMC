@@ -38,13 +38,14 @@ import nibabel as nib
 from nilearn.image import resample_to_img
 from glob import glob
 from dipy.io.streamline import load_tractogram, save_tractogram
+from tck_inputs import find_tcks
 
 # load inputs from config.json
 with open('config.json') as config_json:
 	config = json.load(config_json)
 
 #get the tract file paths
-tcksToMerge=glob(os.path.join(config['tcks'],'*.tck'))
+tcksToMerge=find_tcks(config['tcks'])
 #get the names themselves
 tckNames=[os.path.split(itcks)[1].replace('.tck','')  for itcks in tcksToMerge]
 
